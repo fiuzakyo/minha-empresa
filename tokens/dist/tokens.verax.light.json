@@ -1000,11 +1000,21 @@
         "$value": "#ffffff"
       }
     },
-    "surface": {
-      "background": {
+    "background": {
+      "page": {
         "$type": "color",
         "$value": "#fefefe"
       },
+      "section": {
+        "$type": "color",
+        "$value": "#f8fafd"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "#10161a"
+      }
+    },
+    "surface": {
       "elevated": {
         "$type": "color",
         "$value": "#ffffff"
@@ -1016,6 +1026,11 @@
       "overlay": {
         "$type": "color",
         "$value": "#10161a99"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "#fefefe",
+        "$deprecated": "use color.background.page"
       }
     },
     "text": {
@@ -1108,6 +1123,60 @@
           "$type": "color",
           "$value": "#616e7733"
         }
+      }
+    },
+    "neutral": {
+      "0": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#f8fafd"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#eef3f7"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#dee6eb"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c7d1d8"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a2aeb7"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#7e8b95"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#616e77"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#4c575f"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#374148"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#242d33"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#192025"
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#10161a"
       }
     }
   },

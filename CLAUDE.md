@@ -19,6 +19,8 @@ Responda ao usuário em português.
    Para cada coleção diferente (ou nova — veja `__allCollections`), rode `figma/scripts/export-variables.js`
    com o grupo correspondente e regrave o `figma/snapshot/variables.<grupo>.json` (só o retorno, mesmo formato).
    Rode `figma/scripts/export-styles.js` e regrave `figma/snapshot/styles.json` se mudou.
+   Coleção renomeada: ajuste o nome em `tokens/scripts/build.mjs` (objeto `C`) e no comentário de `export-variables.js`.
+   Variável renomeada ou removida: registre em `tokens/deprecated.json` para manter o nome antigo como alias até a próxima major.
 3. **Componentes:** rode `figma/scripts/inventory.js` (com `lib.js` colado no topo) em paralelo para as páginas
    `1:2` (Atoms), `1:3` (Molecules) e `1:4` (Organisms). Atualize `figma/snapshot/components.json`:
    mesmo slug, `hash`, `props`, `variants`, `name`; componentes novos ganham slug e `files` (o caminho vem da

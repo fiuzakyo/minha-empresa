@@ -44,15 +44,54 @@ const raise = (level) => {
 }
 
 /* ---------------- tokens ---------------- */
+// Coleção renomeada no Figma: some de um lado e aparece do outro com o mesmo conteúdo. O build não usa o
+// nome da coleção nas variáveis CSS, então não é mudança para os devs; só normaliza os aliases antigos.
+const sameContent = (a, b) => JSON.stringify([a.modes, a.vars]) === JSON.stringify([b.modes, b.vars])
+const collectionRenames = []
+for (const from of Object.keys(old.vars).filter((c) => !(c in cur.vars))) {
+  const to = Object.keys(cur.vars).find((c) => !(c in old.vars) && sameContent(old.vars[from], cur.vars[c]))
+  if (to) collectionRenames.push({ from, to })
+}
+if (collectionRenames.length) {
+  const fix = (v) => (typeof v === "string" ? collectionRenames.reduce((s, { from, to }) => (s.startsWith(`@${from}/`) ? `@${to}/` + s.slice(from.length + 2) : s), v) : v)
+  for (const { from, to } of collectionRenames) (old.vars[to] = old.vars[from]), delete old.vars[from]
+  for (const c of Object.values(old.vars)) c.vars = c.vars.map((r) => r.map(fix))
+}
+
+// Aliases mantidos para nomes antigos (tokens/deprecated.json): renomear/remover vira minor, não quebra.
+const deprecated = (() => {
+  try {
+    return JSON.parse(readFileSync(join(repo, "tokens", "deprecated.json"), "utf8"))
+  } catch {
+    return {}
+  }
+})()
+
 const tokenChanges = []
 for (const col of new Set([...Object.keys(old.vars), ...Object.keys(cur.vars)])) {
   const a = old.vars[col], b = cur.vars[col]
   const am = new Map((a?.vars ?? []).map((r) => [r[0], r])), bm = new Map((b?.vars ?? []).map((r) => [r[0], r]))
+  const added = [...bm].filter(([n]) => !am.has(n)), removed = [...am].filter(([n]) => !bm.has(n))
+  // token renomeado: removido + adicionado na mesma coleção com os mesmos valores
+  const renamed = new Map()
+  for (const [oldName, r] of removed) {
+    const hit = added.find(([n, nr]) => !renamed.has(n) && JSON.stringify(nr.slice(1)) === JSON.stringify(r.slice(1)))
+    if (hit) renamed.set(hit[0], oldName)
+  }
+  const renamedOld = new Set(renamed.values())
   for (const [name, r] of bm) {
-    if (!am.has(name)) tokenChanges.push({ kind: "added", col, name, to: r.slice(2) }), raise("minor")
+    if (renamed.has(name)) {
+      const from = renamed.get(name)
+      const kept = deprecated[col]?.[from]?.replacedBy === name
+      tokenChanges.push({ kind: "renamed", col, name, from, kept }), raise(kept ? "minor" : "major")
+    } else if (!am.has(name)) tokenChanges.push({ kind: "added", col, name, to: r.slice(2) }), raise("minor")
     else if (JSON.stringify(am.get(name)) !== JSON.stringify(r)) tokenChanges.push({ kind: "changed", col, name, from: am.get(name).slice(2), to: r.slice(2), modes: b.modes }), raise("patch")
   }
-  for (const [name, r] of am) if (!bm.has(name)) tokenChanges.push({ kind: "removed", col, name, from: r.slice(2) }), raise("major")
+  for (const [name, r] of removed) {
+    if (renamedOld.has(name)) continue
+    const kept = !!deprecated[col]?.[name]
+    tokenChanges.push({ kind: "removed", col, name, from: r.slice(2), kept }), raise(kept ? "minor" : "major")
+  }
 }
 const styleChanges = []
 for (const key of ["textStyles", "effectStyles"]) {
@@ -115,8 +154,12 @@ if (firstSync) {
       ? `- ✏️ \`${t.col} / ${t.name}\`: ${fmtVal(t.from)} → ${fmtVal(t.to)}`
       : t.kind === "added"
         ? `- ➕ \`${t.col} / ${t.name}\` = ${fmtVal(t.to)}`
-        : `- ➖ \`${t.col} / ${t.name}\` (quebra)`
+        : t.kind === "renamed"
+          ? `- 🔁 \`${t.col} / ${t.from}\` → \`${t.name}\`${t.kept ? " (o nome antigo continua como alias depreciado até a próxima major)" : " (quebra)"}`
+          : `- ➖ \`${t.col} / ${t.name}\`${t.kept ? " (mantido como alias depreciado até a próxima major)" : " (quebra)"}`
   )
+  if (collectionRenames.length)
+    lines.push("### Coleções renomeadas no Figma", ...collectionRenames.map(({ from, to }) => `- \`${from}\` → \`${to}\` (conteúdo igual; nada muda no código)`), "")
   group("Estilos de texto e sombra", styleChanges, (s) => `- ${s.kind === "added" ? "➕" : s.kind === "removed" ? "➖" : "✏️"} ${s.name}`)
 }
 const report = lines.join("\n")

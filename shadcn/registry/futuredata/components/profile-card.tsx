@@ -5,6 +5,7 @@
  * - layout: vertical (destaque, foto 4:3) | horizontal (listas, foto 1:1 104px)
  * - action: follow (Button soft + Plus) | following (Button outline + Check) — ou passe o seu
  * - loading: skeleton · hover: Elevation/shadow-md
+ * - rodapé (métricas + ação) quebra linha quando falta espaço: wrap, gap 16 entre itens e 8 entre linhas
  * Contêiner --card, --border, radius/card (Verax 0), padding 8.
  */
 import * as React from "react"
@@ -82,7 +83,7 @@ function ProfileCard({
             <Skeleton className="h-5 w-36" />
             <Skeleton className="h-3 w-full" />
             <Skeleton className="h-3 w-48" />
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <Skeleton className="h-4 w-10" />
               <Skeleton className="h-4 w-10" />
               <span className="flex-1" />
@@ -93,7 +94,7 @@ function ProfileCard({
           <>
             <ProfileIdentity name={name} bio={bio} seal={seal} size={vertical ? "lg" : "sm"} />
             {(stats || followButton) && (
-              <div className="flex items-center gap-4">
+              <div data-slot="profile-card-footer" className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 {stats}
                 <span className="flex-1" />
                 {followButton}

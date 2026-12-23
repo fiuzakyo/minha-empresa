@@ -30,7 +30,7 @@ npm i @fiuzakyo/tokens
 ## Camadas (como no Figma)
 
 ```
-_Colors Primitives / _Alpha Primitives   cores cruas de cada marca
+9 · Paletas por marca / _Alpha Primitives   cores cruas de cada marca
 0 · Brand          (3 modos: marca)       primary/secondary/… 50–950, raios, alturas e fontes da marca
 1 · Semantic Colors (2 modos: tema)       primary/base, text/muted, surface/elevated, focus/ring…
 0 · shadcn Theme                          --primary, --card, --border… apontando para os semânticos

@@ -196,6 +196,7 @@ function Gallery() {
         <Section title="Cards · Item · Notificações · IA">
           <StatCard label="Receita do mês" value="R$ 48.210" delta="+12% desde ontem" trend="up" href="#" style={{ width: 300 }} />
           <ProfileCard name="Nome Sobrenome" bio="Descrição curta da pessoa ou da conta, com no máximo duas linhas." stats={<><StatItem icon={<UsersIcon />} value={312} /><StatItem icon={<ChartBarIcon />} value={48} /></>} following={false} />
+          <ProfileCard name="Card estreito" bio="Rodapé quebra linha quando falta espaço." stats={<><StatItem icon={<UsersIcon />} value="1.312" label="seguidores" /><StatItem icon={<ChartBarIcon />} value={48} /></>} following style={{ width: 240 }} />
           <ProfileCard layout="horizontal" name="Nome Sobrenome" bio="Descrição curta." following loading />
           <div style={{ width: 320, display: "flex", flexDirection: "column", gap: 8 }}>
             <Item><ItemMedia><Avatar size="sm"><AvatarFallback>MD</AvatarFallback></Avatar></ItemMedia><ItemContent><ItemTitle>Título do item</ItemTitle><ItemDescription>Descrição do item</ItemDescription></ItemContent><ItemActions><Button variant="outline" size="icon-sm" aria-label="Adicionar"><PlusIcon /></Button></ItemActions></Item>

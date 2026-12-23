@@ -4,13 +4,13 @@
     "fileName": "Voltron-Design-System",
     "url": "https://www.figma.com/design/cEmgSJcUBJQR8PdyCqaVWy/Voltron-Design-System"
   },
-  "syncedAt": "2026-10-27",
-  "version": "0.0.0",
+  "syncedAt": "2026-12-23",
+  "version": "1.0.0",
   "checksums": {
     "variables": {
-      "0 · Brand": "20b00aab",
-      "0 · shadcn Theme": "c380cc31",
-      "1 · Semantic Colors": "928b01c2",
+      "0 · Brand": "a868e6b5",
+      "0 · shadcn Theme": "dba2f92f",
+      "1 · Semantic Colors": "ad4ed0da",
       "2 · Spacing": "40194727",
       "3 · Radius": "2b09b4c3",
       "4 · Border": "6a10eec7",
@@ -18,8 +18,8 @@
       "6 · Typography": "2901c25d",
       "7 · Grid & Breakpoint": "2ac19603",
       "8 · Size": "045ad91e",
-      "_Alpha Primitives": "535d2372",
-      "_Colors Primitives": "36d5b5b9"
+      "9 · Paletas por marca": "36d5b5b9",
+      "_Alpha Primitives": "535d2372"
     },
     "textStyles": "1c359f15",
     "effectStyles": "0b44576c",
@@ -63,7 +63,7 @@
       "notifications": "e568e55c",
       "notifications-item": "1dec5cc8",
       "pagination": "2168c529",
-      "profile-card": "ed1e05c4",
+      "profile-card": "59c840f4",
       "profile-identity": "43bea2e6",
       "progress": "a9836a16",
       "prompt-input": "0b67f2a6",
@@ -89,7 +89,7 @@
     }
   },
   "counts": {
-    "variables": 640,
+    "variables": 655,
     "textStyles": 50,
     "effectStyles": 16,
     "components": 62

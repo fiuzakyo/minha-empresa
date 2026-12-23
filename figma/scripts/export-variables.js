@@ -1,6 +1,6 @@
 // Exporta as variáveis do Figma no formato de figma/snapshot/variables.*.json.
 // Rodar via MCP use_figma, um grupo de coleções por chamada (o retorno é limitado a ~48 KB):
-//   __WANT__ = ["_Colors Primitives", "_Alpha Primitives"]          → variables.primitives.json
+//   __WANT__ = ["9 · Paletas por marca", "_Alpha Primitives"]       → variables.primitives.json
 //   __WANT__ = ["1 · Semantic Colors", "0 · shadcn Theme"]          → variables.semantic.json
 //   __WANT__ = ["0 · Brand"]                                        → variables.brand.json
 //   __WANT__ = ["6 · Typography", "2 · Spacing", "3 · Radius", "4 · Border",

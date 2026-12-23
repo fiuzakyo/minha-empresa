@@ -27,9 +27,14 @@ for (const f of readdirSync(snapDir).filter((f) => /^variables\..+\.json$/.test(
   Object.assign(collections, JSON.parse(readFileSync(join(snapDir, f), 'utf8')));
 }
 const styles = JSON.parse(readFileSync(join(snapDir, 'styles.json'), 'utf8'));
+// Tokens renomeados/removidos no Figma que seguem publicados como alias depreciado até a próxima major.
+const deprecatedFile = JSON.parse(readFileSync(join(here, '..', 'deprecated.json'), 'utf8'));
+const deprecated = Object.entries(deprecatedFile)
+  .filter(([k]) => !k.startsWith('$'))
+  .flatMap(([col, entries]) => Object.entries(entries).map(([name, d]) => ({ col, name, ...d })));
 
 const C = {
-  prim: '_Colors Primitives',
+  prim: '9 · Paletas por marca',
   alpha: '_Alpha Primitives',
   brand: '0 · Brand',
   shadcn: '0 · shadcn Theme',
@@ -92,6 +97,13 @@ const decls = (col, modeIndex, filter = () => true) =>
     .map(([n, t, ...vals]) => `  ${cssName(col, n)}: ${cssValue(col, n, t, vals[modeIndex])};`)
     .join('\n');
 
+/** Nomes antigos (depreciados) de uma coleção, apontando para o substituto. */
+const deprecatedDecls = (col) =>
+  deprecated
+    .filter((d) => d.col === col)
+    .map((d) => `  ${cssName(col, d.name)}: var(${cssName(col, d.replacedBy)}); /* @deprecated desde ${d.since}: use ${cssName(col, d.replacedBy)} */`)
+    .join('\n');
+
 // ---------------------------------------------------------------------------
 // 2. Sombras (effect styles) e tipografia (text styles)
 // ---------------------------------------------------------------------------
@@ -135,6 +147,7 @@ const themed = (modeIndex) =>
   [
     '  /* semânticos */',
     decls(C.semantic, modeIndex),
+    deprecatedDecls(C.semantic),
     '  /* ponte shadcn/ui */',
     decls(C.shadcn, 0),
     '  /* escalas que dependem da marca */',
@@ -211,6 +224,10 @@ ${shadcnColors.map((n) => `  --color-${n}: var(--${n});`).join('\n')}
 
   /* cores semânticas Voltron: bg-vt-primary-soft, text-vt-text-muted ... */
 ${semanticColors.map((n) => `  --color-vt-${slug(n)}: var(--vt-${slug(n)});`).join('\n')}
+${deprecated
+  .filter((d) => d.col === C.semantic)
+  .map((d) => `  --color-vt-${slug(d.name)}: var(--vt-${slug(d.replacedBy)}); /* @deprecated: use vt-${slug(d.replacedBy)} */`)
+  .join('\n')}
 
   /* raios: rounded-button, rounded-input, rounded-card, rounded-lg ... */
 ${radii.map((r) => `  --radius-${r}: var(--vt-radius-${r});`).join('\n')}
@@ -297,6 +314,16 @@ for (const [brandName, brandSlug] of Object.entries(BRANDS)) {
         flat[path.join('.')] = out;
       }
     }
+    for (const d of deprecated) {
+      const { type, value } = resolve(d.col, d.replacedBy, bi, ti);
+      const group = d.col === C.shadcn ? 'shadcn' : d.col === C.brand ? 'brand' : d.col === C.semantic ? 'color' : null;
+      const path = [group, ...d.name.split('/')].filter(Boolean);
+      let node = tree;
+      for (const p of path.slice(0, -1)) node = node[p] ??= {};
+      const out = type === 'F' && dtcgType(d.col, d.name, type) === 'dimension' ? `${value}px` : value;
+      node[path.at(-1)] = { $type: dtcgType(d.col, d.name, type), $value: out, $deprecated: `use ${[group, ...d.replacedBy.split('/')].filter(Boolean).join('.')}` };
+      flat[path.join('.')] = out;
+    }
     writeFileSync(join(outDir, `tokens.${brandSlug}.${themeSlug}.json`), JSON.stringify(tree, null, 2) + '\n');
     index[brandSlug][themeSlug] = flat;
   }
@@ -307,9 +334,10 @@ writeFileSync(
   `// Gerado automaticamente a partir do Figma. Não edite à mão.\nexport const brands = ${JSON.stringify(Object.values(BRANDS))};\nexport const themes = ${JSON.stringify(Object.values(THEMES))};\nexport const tokens = ${JSON.stringify(index, null, 2)};\nexport default tokens;\n`
 );
 const keys = Object.keys(index.whitelabel.light);
+const deprecatedKeys = new Set(deprecated.map((d) => [d.col === C.shadcn ? 'shadcn' : d.col === C.brand ? 'brand' : d.col === C.semantic ? 'color' : null, ...d.name.split('/')].filter(Boolean).join('.')));
 writeFileSync(
   join(outDir, 'index.d.ts'),
-  `// Gerado automaticamente a partir do Figma. Não edite à mão.\nexport type Brand = ${Object.values(BRANDS).map((b) => `'${b}'`).join(' | ')};\nexport type Theme = 'light' | 'dark';\nexport type TokenName =\n${keys.map((k) => `  | '${k}'`).join('\n')};\nexport declare const brands: Brand[];\nexport declare const themes: Theme[];\nexport declare const tokens: Record<Brand, Record<Theme, Record<TokenName, string | number>>>;\nexport default tokens;\n`
+  `// Gerado automaticamente a partir do Figma. Não edite à mão.\nexport type Brand = ${Object.values(BRANDS).map((b) => `'${b}'`).join(' | ')};\nexport type Theme = 'light' | 'dark';\nexport type TokenName =\n${keys.map((k) => (deprecatedKeys.has(k) ? `  /** @deprecated */\n  | '${k}'` : `  | '${k}'`)).join('\n')};\nexport declare const brands: Brand[];\nexport declare const themes: Theme[];\nexport declare const tokens: Record<Brand, Record<Theme, Record<TokenName, string | number>>>;\nexport default tokens;\n`
 );
 
 console.log(`tokens: ${keys.length} tokens × ${Object.keys(BRANDS).length} marcas × 2 temas → ${outDir}`);
