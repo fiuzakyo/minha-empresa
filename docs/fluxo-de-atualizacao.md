@@ -47,6 +47,20 @@ Remover direto quebra telas em produção. O caminho é:
    e um aviso no console em desenvolvimento, numa versão **minor**.
 2. Remover na próxima **major**, com a indicação do substituto no CHANGELOG.
 
+## Tokens renomeados ou removidos
+
+Renomear uma variável no Figma quebraria quem usa o nome antigo (`--vt-surface-background`,
+`bg-vt-surface-background`, `tokens.x.y["color.surface.background"]`). Por isso o nome antigo continua publicado
+como **alias depreciado**, apontando para o novo, até a próxima **major**:
+
+1. Registre a troca em `tokens/deprecated.json` (`coleção → nome antigo → { replacedBy, since }`).
+2. O build gera o nome antigo no CSS, no tema do Tailwind e no JS (marcado `@deprecated`).
+3. O diff mostra "🔁 renomeado (o nome antigo continua como alias)" e a versão fica **minor**.
+4. Na próxima major, apague as entradas do arquivo.
+
+Renomear uma **coleção** inteira não afeta o código (os nomes das variáveis CSS não usam o nome da coleção): o diff
+mostra a troca e não sobe versão por ela.
+
 ## Renomear no Figma
 
 O inventário identifica cada componente pelo id do nó no Figma, não pelo nome. Renomear aparece como

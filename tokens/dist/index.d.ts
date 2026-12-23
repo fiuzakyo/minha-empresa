@@ -236,7 +236,7 @@ export type TokenName =
   | 'color.information.strong'
   | 'color.information.maximum'
   | 'color.information.foreground'
-  | 'color.surface.background'
+  | 'color.background.page'
   | 'color.surface.elevated'
   | 'color.surface.subtle'
   | 'color.text.primary'
@@ -259,6 +259,21 @@ export type TokenName =
   | 'color.text.on-media'
   | 'color.surface.overlay'
   | 'color.focus.halo'
+  | 'color.neutral.0'
+  | 'color.neutral.50'
+  | 'color.neutral.100'
+  | 'color.neutral.200'
+  | 'color.neutral.300'
+  | 'color.neutral.400'
+  | 'color.neutral.500'
+  | 'color.neutral.600'
+  | 'color.neutral.700'
+  | 'color.neutral.800'
+  | 'color.neutral.900'
+  | 'color.neutral.950'
+  | 'color.neutral.1000'
+  | 'color.background.section'
+  | 'color.background.inverse'
   | 'spacing.0'
   | 'spacing.0-5'
   | 'spacing.1'
@@ -372,7 +387,9 @@ export type TokenName =
   | 'size.button.icon-lg'
   | 'size.input.md'
   | 'size.input.sm'
-  | 'size.input.xs';
+  | 'size.input.xs'
+  /** @deprecated */
+  | 'color.surface.background';
 export declare const brands: Brand[];
 export declare const themes: Theme[];
 export declare const tokens: Record<Brand, Record<Theme, Record<TokenName, string | number>>>;

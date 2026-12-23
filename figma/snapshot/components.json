@@ -1618,7 +1618,7 @@
       "path": "Profile Card",
       "kind": "set",
       "variants": 10,
-      "hash": "ed1e05c4",
+      "hash": "59c840f4",
       "props": {
         "Show Stats": "bool:true",
         "Show Action": "bool:true",

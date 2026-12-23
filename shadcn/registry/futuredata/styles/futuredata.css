@@ -854,7 +854,7 @@
   --vt-information-strong: var(--vt-brand-information-700);
   --vt-information-maximum: var(--vt-brand-information-900);
   --vt-information-foreground: var(--vt-brand-on-information);
-  --vt-surface-background: var(--vt-color-static-off-white);
+  --vt-background-page: var(--vt-color-static-off-white);
   --vt-surface-elevated: var(--vt-color-static-white);
   --vt-surface-subtle: var(--vt-brand-neutral-50);
   --vt-text-primary: var(--vt-color-static-black);
@@ -877,8 +877,24 @@
   --vt-text-on-media: var(--vt-color-static-white);
   --vt-surface-overlay: var(--vt-brand-alpha-neutral-1000-60);
   --vt-focus-halo: var(--vt-brand-primary-200);
+  --vt-neutral-0: var(--vt-color-static-white);
+  --vt-neutral-50: var(--vt-brand-neutral-50);
+  --vt-neutral-100: var(--vt-brand-neutral-100);
+  --vt-neutral-200: var(--vt-brand-neutral-200);
+  --vt-neutral-300: var(--vt-brand-neutral-300);
+  --vt-neutral-400: var(--vt-brand-neutral-400);
+  --vt-neutral-500: var(--vt-brand-neutral-500);
+  --vt-neutral-600: var(--vt-brand-neutral-600);
+  --vt-neutral-700: var(--vt-brand-neutral-700);
+  --vt-neutral-800: var(--vt-brand-neutral-800);
+  --vt-neutral-900: var(--vt-brand-neutral-900);
+  --vt-neutral-950: var(--vt-brand-neutral-950);
+  --vt-neutral-1000: var(--vt-brand-neutral-1000);
+  --vt-background-section: var(--vt-brand-neutral-50);
+  --vt-background-inverse: var(--vt-brand-neutral-1000);
+  --vt-surface-background: var(--vt-background-page); /* @deprecated desde 2026-12-23: use --vt-background-page */
   /* ponte shadcn/ui */
-  --background: var(--vt-surface-background);
+  --background: var(--vt-background-page);
   --foreground: var(--vt-text-primary);
   --card: var(--vt-surface-elevated);
   --card-foreground: var(--vt-text-primary);
@@ -1026,7 +1042,7 @@
   --vt-information-strong: var(--vt-brand-information-300);
   --vt-information-maximum: var(--vt-brand-information-100);
   --vt-information-foreground: var(--vt-brand-on-information);
-  --vt-surface-background: var(--vt-brand-neutral-1000);
+  --vt-background-page: var(--vt-brand-neutral-1000);
   --vt-surface-elevated: var(--vt-brand-neutral-950);
   --vt-surface-subtle: var(--vt-brand-neutral-900);
   --vt-text-primary: var(--vt-color-static-off-white);
@@ -1049,8 +1065,24 @@
   --vt-text-on-media: var(--vt-color-static-white);
   --vt-surface-overlay: var(--vt-brand-alpha-neutral-1000-60);
   --vt-focus-halo: var(--vt-brand-primary-800);
+  --vt-neutral-0: var(--vt-color-static-white);
+  --vt-neutral-50: var(--vt-brand-neutral-50);
+  --vt-neutral-100: var(--vt-brand-neutral-100);
+  --vt-neutral-200: var(--vt-brand-neutral-200);
+  --vt-neutral-300: var(--vt-brand-neutral-300);
+  --vt-neutral-400: var(--vt-brand-neutral-400);
+  --vt-neutral-500: var(--vt-brand-neutral-500);
+  --vt-neutral-600: var(--vt-brand-neutral-600);
+  --vt-neutral-700: var(--vt-brand-neutral-700);
+  --vt-neutral-800: var(--vt-brand-neutral-800);
+  --vt-neutral-900: var(--vt-brand-neutral-900);
+  --vt-neutral-950: var(--vt-brand-neutral-950);
+  --vt-neutral-1000: var(--vt-brand-neutral-1000);
+  --vt-background-section: var(--vt-brand-neutral-950);
+  --vt-background-inverse: var(--vt-color-static-off-white);
+  --vt-surface-background: var(--vt-background-page); /* @deprecated desde 2026-12-23: use --vt-background-page */
   /* ponte shadcn/ui */
-  --background: var(--vt-surface-background);
+  --background: var(--vt-background-page);
   --foreground: var(--vt-text-primary);
   --card: var(--vt-surface-elevated);
   --card-foreground: var(--vt-text-primary);
@@ -1238,7 +1270,7 @@
   --color-vt-information-strong: var(--vt-information-strong);
   --color-vt-information-maximum: var(--vt-information-maximum);
   --color-vt-information-foreground: var(--vt-information-foreground);
-  --color-vt-surface-background: var(--vt-surface-background);
+  --color-vt-background-page: var(--vt-background-page);
   --color-vt-surface-elevated: var(--vt-surface-elevated);
   --color-vt-surface-subtle: var(--vt-surface-subtle);
   --color-vt-text-primary: var(--vt-text-primary);
@@ -1261,6 +1293,22 @@
   --color-vt-text-on-media: var(--vt-text-on-media);
   --color-vt-surface-overlay: var(--vt-surface-overlay);
   --color-vt-focus-halo: var(--vt-focus-halo);
+  --color-vt-neutral-0: var(--vt-neutral-0);
+  --color-vt-neutral-50: var(--vt-neutral-50);
+  --color-vt-neutral-100: var(--vt-neutral-100);
+  --color-vt-neutral-200: var(--vt-neutral-200);
+  --color-vt-neutral-300: var(--vt-neutral-300);
+  --color-vt-neutral-400: var(--vt-neutral-400);
+  --color-vt-neutral-500: var(--vt-neutral-500);
+  --color-vt-neutral-600: var(--vt-neutral-600);
+  --color-vt-neutral-700: var(--vt-neutral-700);
+  --color-vt-neutral-800: var(--vt-neutral-800);
+  --color-vt-neutral-900: var(--vt-neutral-900);
+  --color-vt-neutral-950: var(--vt-neutral-950);
+  --color-vt-neutral-1000: var(--vt-neutral-1000);
+  --color-vt-background-section: var(--vt-background-section);
+  --color-vt-background-inverse: var(--vt-background-inverse);
+  --color-vt-surface-background: var(--vt-background-page); /* @deprecated: use vt-background-page */
 
   /* raios: rounded-button, rounded-input, rounded-card, rounded-lg ... */
   --radius-none: var(--vt-radius-none);

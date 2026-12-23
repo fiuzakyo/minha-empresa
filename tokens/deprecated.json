@@ -1,0 +1,6 @@
+{
+  "$comment": "Tokens renomeados ou removidos no Figma que continuam publicados como alias até a próxima versão major. Cada entrada: coleção → nome antigo → { replacedBy, since }. O build gera o nome antigo apontando para o novo e o diff da sincronização trata a mudança como minor. Na próxima major, apague as entradas.",
+  "1 · Semantic Colors": {
+    "surface/background": { "replacedBy": "background/page", "since": "2026-12-23" }
+  }
+}
